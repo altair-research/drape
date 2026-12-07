@@ -334,6 +334,7 @@ PWABuilder가 노란 경고를 내는 항목. 없어도 패키징되지만 스�
 (10-26 다듬음: MARKET §5-2 "사진은 폰 밖으로 안 나감"을 첫 줄에. 61자)
 
 **자세한 설명 (4000자)**
+> AI가 정해 주지 않아요. 조명 따라 바뀌는 판정 대신, 내 눈으로 얼굴에 대 보고 골라요.
 > 퍼스널컬러 진단에서 쓰는 '드레이핑'을 폰 카메라로 해 보는 거울입니다.
 > 봄·여름·가을·겨울 네 계절의 옷 색 48가지를 얼굴 아래에 천처럼 대보고,
 > 얼굴이 맑아 보이는 색에 ♥를 눌러 모으세요. 한 계절에 몰리면 그쪽이 유력합니다.
@@ -346,7 +347,9 @@ PWABuilder가 노란 경고를 내는 항목. 없어도 패키징되지만 스�
 > • 고른 결과를 친구에게 공유 — 링크로 열려서 친구는 설치하지 않아도 대볼 수 있어요
 > • 회원가입, 광고, 결제 없음. 카메라 영상은 폰 밖으로 나가지 않습니다.
 >
-> 결과는 절대적인 답이 아니라 참고용입니다. 조명에 따라 다르게 보이니 창가 자연광에서 해 보세요.
+> 결과는 절대적인 답이 아니라 참고용입니다. 조명에 따라 다르게 보이니 창가 자연광에서 해 보세요. 흰 종이를 대서 색을 맞출 수도 있어요(⋯ 메뉴).
+
+(12-07 첫 문장: 서연 후보·하루 추천 1안 `C:\dev\_team\marketing\drafts\drape6-11-18-스토어-짧은설명-대안.md`. 짧은 설명은 그대로 — 서연 '가장 강함'. 하루 주의대로 우리 앱도 조명 영향을 받는다는 말을 끝 줄에 둠)
 
 ### 6-2b. 스토어 문안 — English (기본 언어, 먼저 입력)
 
@@ -362,6 +365,8 @@ Hold seasonal colors to your face on camera. No sign-up, no ads, no uploads.
 
 **Full description** (4000자 한도)
 ```
+No AI verdict. Instead of a result that shifts with the lighting, hold colors to your face and choose with your own eyes.
+
 A mirror for personal color draping.
 
 Hold 48 everyday clothing colors from the four seasons under your face like fabric

@@ -6,6 +6,7 @@
 > 폰 확인(사용자, 1분): 1. Play 스토어 > 내 앱에서 Color Mirror 업데이트(1.0.1)가 깔렸는지 본다 2. 카톡·메모 등에서 `https://altair-research.github.io/sprout-frame/` 링크를 누른다 3. Color Mirror 가 **안** 뜨고 브라우저(또는 Sprout Frame)로 열리면 성공 — 뜨면 총괄 타워에 한마디
 > 오늘 밤 목록(11-16 밤, 총괄 타워 지시): ① v49 출시·접근성 점검 다시 ✅ ② 감사 '요약 방향' 다시 보기 ✅(v50 고침 + 결정 하나) (결정 지안 ① 그대로) ③ 그 밖엔 할 긴 일 없음 — 나머지는 사용자 측정·테스터 답 대기
 > AI 결정(지안 11-16 밤, 의도서 010e1d6): 색 감사 요약 방향 ① 그대로 — 가을 전체 ♥ = '선명한', 여름 분홍 = '따뜻한'. 판정 안 하는 앱이라 고른 색을 그대로 말함 · 되돌리려면: 서연 다음 검토에서 어색하다면 ② 2개 이상 차이 날 때만 말로
+> 완성도(12-07 팀 규칙, 가장 아쉬운 것 순): ① 실제 폰에서 처음~끝을 한 번도 안 눌러 봄(권한 창 이름, 카톡에 카드 그림이 같이 가는지, TWA) — 출시 관문 `LAUNCH-CHECK.md` 도윤 칸이 이걸로 막힘, 사용자 폰 필요 ② 흰 종이 맞추기가 ⋯ 안에 있음 — 테스터 '혼자 찾았나요?' 답으로 정함 ③ 스토어 스크린샷·긴 설명 첫 문장(12-07 반영)은 콘솔에 아직 안 올라감 — 출시 날 사용자
 > 긴 일: 없음 — 11-15 밤 공유 그림 카드 끝냄(v45). (후보: 스토어 스크린샷 v43 한/영 5장씩 다시 찍기 + 검수 페이지 — 사용자가 하자고 하면 여기로. 점수 실험 판정은 사용자 측정 기록이 와야 함)
 > 막힘: 테스터 12명(15명 권장) 명단 — 사용자, 현재 `internal` 2명 (보드 `PLAY-TESTERS`, 메시지는 wearcast `docs/TESTER-INVITE.md` §0 두 앱 함께) · 저장소 설명 한 줄 넣기(GitHub 설정이라 사용자, 문안 `docs/PUBLIC-CHECK.md`)
 > AI 결정(지안 11-16): 흰 종이 맞추기는 ⋯ 안에 그대로 — 이유: 첫 화면이 이미 꽉 찼고, 실제 테스터가 못 찾는지 보고 정함. 테스터 체크리스트 3번에 '혼자 찾았나요?' 추가 · 되돌리려면: 절반 넘게 '아니오'면 첫 화면 한 줄 + 바로가기
@@ -15,7 +16,7 @@
 > AI 결정: 매칭 유료판 ① 지금은 무료 '내가 고른 색 요약', 유료판은 출시 뒤 판단(총괄 타워 11-02) — 이유: 출시 전에는 쓰는 사람의 반응을 아직 모름 · 되돌리려면: 유료 정밀 비교를 다시 검토
 > AI 결정: Codex ③ 작은 폰 수정(v36) 병합 유지 — 이유: CSS 만, 320px·데스크톱 직접 확인, 되돌리기 쉬움 · 되돌리려면 059f491 의 index.html 스타일 변경을 되돌리고 버전 올림
 > AI 결정: 가을 막대색 노랑→카키 그린(#5E6B3C) — 이유: 봄과 ΔE00 12.8 로 구분 안 됨, 가을 12색 중 다른 계절과 최소 거리 2위(40.9)·흙빛 가을다움(1위 포레스트 46.2 는 여름·겨울 느낌) · 되돌리려면 index.html seasonSwatch 의 fixed 한 줄 삭제 후 버전 올림
-> 더 볼 곳: 내가 할 일 `plans/archive/2026-11-06-todo.html`, 밤 작업 보고서 `plans/archive/2026-11-05-report.html`, 테스터 체크리스트 `store/tester-checklist.md`, 접근성 `docs/A11Y-CHECK.md`, 출시 점검 `docs/RELEASE-CHECK.md`, WebKit 메모 `tests/e2e/WEBKIT-DIAG.md`, 오늘 밤 지시문 `docs/codex-2026-11-04.md`, 작은 폰 점검 `tests/e2e/MOBILE-REPORT.md`, 자동 테스트 `tests/e2e/REPORT.md`, 색 감사 `docs/COLOR-AUDIT.md`, 산출물 목록 `docs/OUTPUTS.md`, 바뀐 점 보고서 `plans/archive/2026-11-03-report.html`, Codex 지시문 `docs/codex-2026-11-03.md`, `PLAY-STORE.md` §6-2·§6-2c, `store/tester-invite.md`, `store/production-application.md`, `plans/`, 의도서 `C:\dev\_control-tower\intent\drape.md`
+> 더 볼 곳: 출시 관문 `LAUNCH-CHECK.md`, 내가 할 일 `plans/archive/2026-11-06-todo.html`, 밤 작업 보고서 `plans/archive/2026-11-05-report.html`, 테스터 체크리스트 `store/tester-checklist.md`, 접근성 `docs/A11Y-CHECK.md`, 출시 점검 `docs/RELEASE-CHECK.md`, WebKit 메모 `tests/e2e/WEBKIT-DIAG.md`, 오늘 밤 지시문 `docs/codex-2026-11-04.md`, 작은 폰 점검 `tests/e2e/MOBILE-REPORT.md`, 자동 테스트 `tests/e2e/REPORT.md`, 색 감사 `docs/COLOR-AUDIT.md`, 산출물 목록 `docs/OUTPUTS.md`, 바뀐 점 보고서 `plans/archive/2026-11-03-report.html`, Codex 지시문 `docs/codex-2026-11-03.md`, `PLAY-STORE.md` §6-2·§6-2c, `store/tester-invite.md`, `store/production-application.md`, `plans/`, 의도서 `C:\dev\_control-tower\intent\drape.md`
 
 ## 이 문서
 프로젝트 타워(`drape 프로젝트 타워` 세션)가 관리하는 대표 인계 문서. 위 머리말이 정본이고, Play 등록 절차의 상세는 `PLAY-STORE.md` 에 있다.
