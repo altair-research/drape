@@ -22,7 +22,8 @@ SHOTS = [
     ("03-liked",   "1", LIKED,   "q('heartTab').click(); hideHint();"),      # 좋아요한 색끼리 비교
     ("04-intro",   "",  "[]",    "chips[4].click();"),                       # 처음 안내 팝업
     # 10-28 시안: 결과 화면(좋아요 목록의 계절 분포 + 결과 공유 버튼). MARKET §5-4 "비교가 우리의 결과 화면"
-    ("05-result",  "1", LIKED[:-1] + ',"#A8C8E8","#FF7F6E@2"]', "q('openSaved').click(); hideHint(); setTimeout(function(){ if(document.activeElement) document.activeElement.blur(); }, 200);"),
+    # 12-24: 결과 화면은 글씨가 작아 스토어 썸네일에서 안 읽혀 1.5배로 찍는다(= 360 폭 폰과 같은 배치). 캡처에만, 앱은 그대로
+    ("05-result",  "1", LIKED[:-1] + ',"#A8C8E8","#FF7F6E@2"]', "document.documentElement.style.zoom='1.5'; q('openSaved').click(); hideHint(); setTimeout(function(){ if(document.activeElement) document.activeElement.blur(); }, 200);"),
 ]
 
 HEAD = """<script>
