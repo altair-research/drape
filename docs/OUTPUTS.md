@@ -5,6 +5,8 @@
 
 | 날짜 | 제목 | 경로 / 주소 | 한 줄 설명 |
 |---|---|---|---|
+| 2026-12-24 | 스토어 스크린샷 검수 (v50) | `docs/screenshots-review-2026-12-24.html` · 원본 `store/screenshots/captioned/ko`·`en` (로컬, git 제외) | v50으로 한/영 5장씩 다시 찍음 — 11-16 것과 같음(영어 2번 빈 곳 픽셀 잡음만). 콘솔 올릴 그림 확정, 서연 의뢰 전 |
+| 2026-12-23 | v50 재점검 | `docs/RELEASE-CHECK.md` · `docs/A11Y-CHECK.md` | 크로미움 43/43·웹킷 40/40·axe 0·출시 점검 39통과 |
 | 2026-11-16 밤 | 앱 v50 + v49 점검 다시 | https://altair-research.github.io/drape/ · `docs/COLOR-AUDIT.md` · `docs/A11Y-CHECK.md` · `docs/RELEASE-CHECK.md` | v50 무채색은 채도 셈에서 뺌(겨울 '선명한' 되찾음) · axe 0, 출시 점검 39통과 |
 | 2026-11-17 | 앱 v49 + 스토어 스크린샷 캡션판 | https://altair-research.github.io/drape/ · `store/screenshots/captioned/ko`·`en` (로컬, git 제외) | 요약 온도 '중립 n', ♥ 5개째 목록 바로가기 · 스크린샷 한/영 5장 캡션·순서(서연 검토). 만드는 법 `tools/caption-screenshots.py` |
 | 2026-11-16 | 스토리용 카드 v47·v48 | https://altair-research.github.io/drape/ (담은 색 → 스토리용 그림 저장) | 인스타 스토리 9:16 판, 카드 빈칸 정리, v48 가장 진한 고른 색 띠 |
