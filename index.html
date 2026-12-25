@@ -535,7 +535,7 @@
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "50";
+  var APP_VERSION = "51";
 
   /* ---- 언어 ---- 기기 언어가 한국어면 ko, 아니면 en. 화면의 EN/한국어 버튼으로 바꾸면 기억한다. */
   var T = {
@@ -549,6 +549,7 @@
          noCam:"이 브라우저에서는 카메라를 쓸 수 없어요. 사진 한 장으로 대신 진행할 수 있어요.",
          framed:"앱 안의 미리보기에서는 카메라가 막혀 있어요. ‘브라우저에서 열기’로 Chrome이나 삼성 인터넷에서 열면 권한을 물어봅니다.",
          denied:"카메라 권한이 거부됐어요. 주소창 왼쪽 자물쇠 → 권한 → 카메라를 허용하고 ‘다시 시도’를 누르세요.",
+         deniedApp:"카메라 권한이 거부됐어요. 홈 화면의 Color Mirror 아이콘을 길게 누르고 ⓘ(앱 정보) → 권한 → 카메라를 허용한 뒤 ‘다시 시도’를 누르세요.",
          notFound:"카메라를 찾지 못했어요. 사진 한 장으로 대신 진행할 수 있어요.",
          handle:"드레이프 높이 조절", shot:"업로드한 사진", langBtn:"한국어",
          soft:"흐리게", base:"기본", vivid:"선명하게",
@@ -580,6 +581,7 @@
          noCam:"This browser can’t use the camera. You can continue with a photo instead.",
          framed:"The camera is blocked inside this preview. Use ‘Open in browser’ to open it in Chrome or Samsung Internet.",
          denied:"Camera access was denied. Tap the lock icon in the address bar → Permissions → Camera, then ‘Try again’.",
+         deniedApp:"Camera access was denied. Long-press the Color Mirror icon on your home screen, tap ⓘ (App info) → Permissions → Camera, allow it, then ‘Try again’.",
          notFound:"No camera found. You can continue with a photo instead.",
          handle:"Adjust drape height", shot:"Uploaded photo", langBtn:"English",
          soft:"Muted", base:"Base", vivid:"Vivid",
@@ -1313,7 +1315,7 @@
       .catch(function(err){
         var framed = false;
         try{ framed = window.top !== window.self; }catch(e){ framed = true; }
-        lastFail = err && err.name==="NotAllowedError" ? (framed ? "framed" : "denied") : "notFound";
+        lastFail = err && err.name==="NotAllowedError" ? (framed ? "framed" : (inApp() ? "deniedApp" : "denied")) : "notFound";
         fail(t(lastFail));
       });
   }
@@ -1486,6 +1488,13 @@
   }, true);
 
   var lastFail = null;
+  /* v51: Play 앱(TWA)·홈 화면 설치판에는 주소창이 없어 '자물쇠' 안내가 맞지 않는다 → 앱 정보에서 권한을 켜라고 안내.
+     TWA 는 첫 실행 referrer 가 android-app:// 이고, 둘 다 display-mode standalone 이다. */
+  try{ if(document.referrer.indexOf("android-app://")===0) sessionStorage.setItem("drape.twa","1"); }catch(e){}
+  function inApp(){
+    try{ if(sessionStorage.getItem("drape.twa")) return true; }catch(e){}
+    try{ return /Android/i.test(navigator.userAgent) && window.matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; }
+  }
   function fail(msg){ $("fbMsg").textContent=msg; stage.classList.add("blocked"); }
 
   $("retry").addEventListener("click", startCam);
