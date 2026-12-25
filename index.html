@@ -41,6 +41,8 @@
     -webkit-font-smoothing:antialiased;
     overscroll-behavior:none;
   }
+  /* v53: 한국어는 낱말 중간에서 줄이 바뀌지 않게("카메/라를" → "카메라를"). 아주 긴 낱말만 넘칠 때 끊는다 */
+  html[lang="ko"] body{ word-break:keep-all; overflow-wrap:break-word; }
   .app{
     position:relative;
     width:100%;
@@ -535,7 +537,7 @@
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "52";
+  var APP_VERSION = "53";
 
   /* ---- 언어 ---- 기기 언어가 한국어면 ko, 아니면 en. 화면의 EN/한국어 버튼으로 바꾸면 기억한다. */
   var T = {

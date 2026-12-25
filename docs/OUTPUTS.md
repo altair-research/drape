@@ -5,6 +5,7 @@
 
 | 날짜 | 제목 | 경로 / 주소 | 한 줄 설명 |
 |---|---|---|---|
+| 2026-12-25 | 앱 v53 | https://altair-research.github.io/drape/ | 한국어 낱말 중간 줄바꿈 막음(word-break: keep-all, "카메/라를" → "카메라를"). 320px 넘침 없음 |
 | 2026-12-25 | 앱 v52 + 스크린샷 서연 반영 | https://altair-research.github.io/drape/ · `docs/screenshots-review-2026-12-24.html` | 서연 12-25: 3번 피치·4번 로즈 핑크(같은 코랄 세 장 풀기), 줄바꿈 셋, 그림 눈 뜨게, 영어 만든 사람 한 줄 |
 | 2026-12-25 | 앱 v51 | https://altair-research.github.io/drape/ | Play 앱(TWA)에서 카메라를 거부하면 '주소창 자물쇠' 대신 '아이콘 길게 → 앱 정보 → 권한' 안내(주소창이 없어서). 크로미움 47/47·웹킷 40/40(+4 건너뜀)·axe 0 |
 | 2026-12-24 | 스토어 스크린샷 검수 (v50) | `docs/screenshots-review-2026-12-24.html` · 원본 `store/screenshots/captioned/ko`·`en` (로컬, git 제외) | v50으로 한/영 5장씩 다시 찍음 — 11-16 것과 같음(영어 2번 빈 곳 픽셀 잡음만). 오후: 2번 결과 화면을 1.5배로 다시 찍어 썸네일에서도 읽히게(`tools/make-screenshots.py`). 서연 의뢰 전 |
