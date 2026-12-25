@@ -51,9 +51,11 @@ d.arc(sc(cx // S + 34, 262, cx // S + 104, 300), start=198, end=342, fill=BROW, 
 # 눈 — 작고 단순하게
 for s in (-1, 1):
     ex = cx // S + s * 68
-    d.ellipse(sc(ex - 21, 314, ex + 21, 342), fill=(250, 248, 246))
-    d.ellipse(sc(ex - 11, 318, ex + 11, 340), fill=EYE)
-    d.line(sc(ex - 22, 316, ex + 22, 314), fill=EYE, width=4 * S)
+    # 12-25 서연: 눈이 반쯤 감겨 시큰둥해 보임 → 눈을 세로로 키우고 윗선을 눈 위로, 눈동자에 빛 한 점
+    d.ellipse(sc(ex - 21, 306, ex + 21, 344), fill=(250, 248, 246))
+    d.ellipse(sc(ex - 12, 312, ex + 12, 340), fill=EYE)
+    d.ellipse(sc(ex - 2, 316, ex + 5, 323), fill=(255, 255, 255))
+    d.line(sc(ex - 22, 309, ex + 22, 305), fill=EYE, width=4 * S)
 
 # 코
 d.arc(sc(cx // S - 17, 348, cx // S + 17, 396), start=20, end=160, fill=SKIN_DARK, width=5 * S)

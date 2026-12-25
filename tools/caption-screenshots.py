@@ -16,9 +16,9 @@ BASE = r"C:\dev\drape\store\screenshots"
 ORDER = [  # (원본 이름, 캡션 ko, 캡션 en)
     ("01-main",   "얼굴 아래 색을|천처럼 대 보세요",            "Hold colors under your face like fabric"),
     ("05-result", "♥한 색이 어느 쪽인지 한눈에",            "See where your liked colors gather"),
-    ("03-liked",  "♥한 색끼리만 다시 비교해요",                  "Compare only the colors you liked"),
-    ("02-levels", "한 색도 흐리게 · 기본 · 선명하게 3단계",      "Every color in 3 strengths"),
-    ("04-intro",  "가입·광고 없음 · 영상은 폰 밖으로 안 나가요", "No sign-up, no ads. Video stays on your phone"),
+    ("03-liked",  "♥한 색끼리만 다시 비교해요",                  "Compare only|the colors you liked"),
+    ("02-levels", "한 색도|흐리게 · 기본 · 선명하게 3단계",      "Every color in 3 strengths"),
+    ("04-intro",  "가입·광고 없음|영상은 폰 밖으로 안 나가요", "No sign-up, no ads. Video stays on your phone"),
 ]
 W, H, TOP = 1080, 1920, 300
 BG, FG = (21, 20, 26), (243, 242, 239)

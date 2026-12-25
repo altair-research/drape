@@ -18,8 +18,9 @@ LIKED = '["#FF7F6E","#FFB088","#FF8FA3","#E7A0B8"]'   # 코랄·피치·살몬�
 SHOTS = [
     # (파일명, intro 표시, 담은 색, 추가 동작)
     ("01-main",    "1", "[]",    "chips[4].click();"),                       # 코랄을 얼굴 아래 댄 기본 화면
-    ("02-levels",  "1", "[]",    "chips[4].click(); q('levels').classList.add('show'); hideHint();"),
-    ("03-liked",   "1", LIKED,   "q('heartTab').click(); hideHint();"),      # 좋아요한 색끼리 비교
+    # 12-25 서연: 1·3·4번이 같은 코랄 그림으로 보임 → 4번(3단계)은 여름 로즈 핑크, 3번(♥ 비교)은 피치가 먼저
+    ("02-levels",  "1", "[]",    "chips[19].click(); q('levels').classList.add('show'); hideHint();"),
+    ("03-liked",   "1", '["#FFB088","#FF7F6E","#FF8FA3","#E7A0B8"]',   "q('heartTab').click(); hideHint();"),      # 좋아요한 색끼리 비교
     ("04-intro",   "",  "[]",    "chips[4].click();"),                       # 처음 안내 팝업
     # 10-28 시안: 결과 화면(좋아요 목록의 계절 분포 + 결과 공유 버튼). MARKET §5-4 "비교가 우리의 결과 화면"
     # 12-24: 결과 화면은 글씨가 작아 스토어 썸네일에서 안 읽혀 1.5배로 찍는다(= 360 폭 폰과 같은 배치). 캡처에만, 앱은 그대로
