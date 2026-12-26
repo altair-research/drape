@@ -404,6 +404,8 @@
     transition:transform .12s ease;
   }
   .intro .go:active{transform:scale(.98)}
+  /* v54: 360x640 같은 작은 폰에서 '시작하기'가 첫 화면 밖에 있었다 → 카드 아래에 붙여 늘 보이게. 위 글은 그림자로 흐리게 */
+  .intro .go{position:sticky;bottom:0;box-shadow:0 8px 24px rgba(255,140,120,.28),0 -18px 22px 8px #151419}
 
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
@@ -537,7 +539,7 @@
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "53";
+  var APP_VERSION = "54";
 
   /* ---- 언어 ---- 기기 언어가 한국어면 ko, 아니면 en. 화면의 EN/한국어 버튼으로 바꾸면 기억한다. */
   var T = {
