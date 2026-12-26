@@ -539,7 +539,7 @@
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "54";
+  var APP_VERSION = "55";
 
   /* ---- 언어 ---- 기기 언어가 한국어면 ko, 아니면 en. 화면의 EN/한국어 버튼으로 바꾸면 기억한다. */
   var T = {
@@ -1336,6 +1336,12 @@
   }
   function showCamNote(){ var h=$("hint"); if(!h) return; h.textContent=t("camResume"); h.classList.remove("off"); setTimeout(function(){ h.classList.add("off"); }, 2500); }
   document.addEventListener("visibilitychange", function(){ if(!document.hidden){ camStall=0; camLastT=-1; setTimeout(camRevive, 300); } });
+  /* v55: 카메라를 거부한 뒤 설정에서 허용하고 돌아오면 '다시 시도'를 안 눌러도 한 번 다시 켜 본다.
+     아직 거부 상태면 같은 안내가 그대로 남는다(돌아올 때 한 번뿐이라 되풀이되지 않음). 사진 모드면 건드리지 않는다 */
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden || !stage.classList.contains("blocked") || stage.classList.contains("photo")) return;
+    if(lastFail==="denied" || lastFail==="deniedApp") setTimeout(startCam, 400);
+  });
   setInterval(function(){
     if(!curStream || stage.classList.contains("photo") || document.hidden){ camStall=0; camLastT=-1; return; }
     var now=video.currentTime;

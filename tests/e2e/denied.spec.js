@@ -21,3 +21,27 @@ for (const lang of ['ko', 'en']) {
     await expect(msg).not.toContainText(lang === 'ko' ? '자물쇠' : 'lock icon');
   });
 }
+
+// v55: after allowing the camera in settings and coming back, the app retries by itself.
+test('coming back after allowing the camera turns it on without "Try again"', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('drape.twa', '1'));
+  await prepare(page, 'ko');
+  await expect(page.locator('#fbMsg')).toContainText('앱 정보');
+  await page.evaluate(() => {
+    const c = document.createElement('canvas'); c.width = 640; c.height = 480;
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#c99'; ctx.fillRect(0, 0, 640, 480);
+    const stream = c.captureStream(5);
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, value: () => Promise.resolve(stream) });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(page.locator('#stage')).not.toHaveClass(/blocked/);
+});
+
+test('coming back while still denied keeps the same message', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('drape.twa', '1'));
+  await prepare(page, 'ko');
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.waitForTimeout(800);
+  await expect(page.locator('#stage')).toHaveClass(/blocked/);
+  await expect(page.locator('#fbMsg')).toContainText('앱 정보');
+});
