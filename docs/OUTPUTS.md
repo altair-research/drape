@@ -6,7 +6,7 @@
 | 날짜 | 제목 | 경로 / 주소 | 한 줄 설명 |
 |---|---|---|---|
 | 2026-12-26 | 앱 v54 | https://altair-research.github.io/drape/ | 360x640 등 작은 폰에서 첫 안내 창 '시작하기'가 화면 밖이던 것 → 카드 아래에 붙임 |
-| 2026-12-26 | 폰 확인 10분 순서표 (대표용) | `docs/phone-check-2026-12-26.html` | 실제 폰으로 처음~끝 7단계(권한 창·거부 안내·♥5·카톡 카드·흰 종이·카메라 멈춤). 결과로 LAUNCH-CHECK 도윤 칸 채움 |
+| 2026-12-26 | 폰 확인 10분 순서표 (대표용) | `docs/phone-check-2026-12-26.html` · 폰: https://altair-research.github.io/drape/docs/phone-check-2026-12-26.html | 실제 폰으로 처음~끝 7단계(권한 창·거부 안내·♥5·카톡 카드·흰 종이·카메라 멈춤). 줄마다 ○/✕ 누르고 '결과 복사' 한 번(글자 안 침). 결과로 LAUNCH-CHECK 도윤 칸 채움 |
 | 2026-12-25 | 앱 v53 | https://altair-research.github.io/drape/ | 한국어 낱말 중간 줄바꿈 막음(word-break: keep-all, "카메/라를" → "카메라를"). 320px 넘침 없음 |
 | 2026-12-25 | 앱 v52 + 스크린샷 서연 반영 | https://altair-research.github.io/drape/ · `docs/screenshots-review-2026-12-24.html` | 서연 12-25: 3번 피치·4번 로즈 핑크(같은 코랄 세 장 풀기), 줄바꿈 셋, 그림 눈 뜨게, 영어 만든 사람 한 줄 |
 | 2026-12-25 | 앱 v51 | https://altair-research.github.io/drape/ | Play 앱(TWA)에서 카메라를 거부하면 '주소창 자물쇠' 대신 '아이콘 길게 → 앱 정보 → 권한' 안내(주소창이 없어서). 크로미움 47/47·웹킷 40/40(+4 건너뜀)·axe 0 |

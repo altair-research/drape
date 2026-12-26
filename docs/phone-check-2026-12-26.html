@@ -10,6 +10,11 @@ ol{padding-left:1.3em;margin:.4em 0}li{margin:.7em 0}
 .ok{color:#9be3b0}.no{color:#ffb3a7}
 b.k{background:#2c2a36;padding:1px 6px;border-radius:6px;font-weight:600}
 small{color:#8d8a97}
+.mark{display:flex;gap:8px;margin-top:6px}
+.mark button,.copy{font:inherit;font-size:1rem;min-width:56px;min-height:40px;border-radius:999px;border:1px solid #3a3846;background:#2c2a36;color:#f3f2ef;cursor:pointer}
+.mark button[aria-pressed="true"].o{background:#2e5a3c;border-color:#9be3b0}
+.mark button[aria-pressed="true"].x{background:#6a2f2a;border-color:#ffb3a7}
+.copy{padding:0 18px;background:linear-gradient(90deg,#FF9A8B,#FFB88C);color:#1A1216;border:0;font-weight:600}
 </style></head><body><main>
 <h1>Color Mirror 폰 확인 10분</h1>
 
@@ -17,12 +22,12 @@ small{color:#8d8a97}
 
 <section><b>준비</b> (1분)
 <ol>
-<li>Play 스토어 → 내 앱에서 <b>Color Mirror</b>가 최신인지 확인해요. 앱을 고치지 않아도 사이트가 바뀌면 앱 화면도 바뀌어요(지금 v53).</li>
+<li>Play 스토어 → 내 앱에서 <b>Color Mirror</b>가 최신인지 확인해요. 앱을 고치지 않아도 사이트가 바뀌면 앱 화면도 바뀌어요(지금 v54).</li>
 <li>창가 자연광 자리, 흰 A4 종이 한 장을 준비해요.</li>
-<li>안드로이드 설정 → 앱 → Color Mirror → 권한 → 카메라를 <b>‘허용 안 함’</b>으로 되돌려 두면 6번까지 한 번에 볼 수 있어요(처음 깐 폰이면 그대로).</li>
+<li>안드로이드 설정 → 앱 → Color Mirror → 권한 → 카메라를 <b>‘허용 안 함’</b>으로 되돌려 두면 2·3번(거부 안내)도 볼 수 있어요(처음 깐 폰이면 그대로).</li>
 </ol></section>
 
-<section><b>순서</b> — 각 줄에서 본 것을 캡처하거나 ○/✕만 적어 주세요.
+<section><b>순서</b> — 각 줄 아래 <b>○ / ✕</b>를 눌러 두세요. 글자를 칠 필요 없어요.
 <ol>
 <li>앱을 열고 안내 창에서 <b class="k">시작하기</b>를 눌러요.
 <span class="see">볼 것: 카메라 권한 창에 <b>앱 이름</b>이 뜨는지, 사이트 주소가 뜨는지 → 캡처 한 장</span></li>
@@ -40,9 +45,39 @@ small{color:#8d8a97}
 <span class="see">볼 것: 카메라 화면이 멈춰 있지 않은지(v43에서 고친 것, 실제 폰 확인 아직)</span></li>
 </ol></section>
 
-<section><b>끝나면</b> — 캡처 두 장(1번 권한 창, 5번 카톡)과 ○/✕ 일곱 개를 지안 방에 한 번에 붙여 주세요. 도윤이 <code>LAUNCH-CHECK.md</code> 도윤 칸을 채우고, ✕가 있으면 그 줄부터 고쳐요. 사이트만 고치면 되는 일이라 앱을 다시 올릴 필요는 없어요.</section>
+<section><b>끝나면</b> — <button class="copy" id="copy" type="button">결과 복사</button> <span id="copied" class="see" style="display:inline"></span><br>복사된 한 줄과 캡처 두 장(1번 권한 창, 5번 카톡)을 지안 방에 붙여 주세요. 도윤이 <code>LAUNCH-CHECK.md</code> 도윤 칸을 채우고, ✕가 있으면 그 줄부터 고쳐요. 사이트만 고치면 되는 일이라 앱을 다시 올릴 필요는 없어요.</section>
 
 <section><b>정해진 것</b> — 이 확인은 출시 관문 네 칸 중 ‘작동’ 칸이에요(12-07 팀 규칙). 테스터 모집과는 따로라, 명단이 차기 전에 해 두면 출시가 그만큼 빨라져요.</section>
 
 <p><small>만든 사람: 도윤(drape) · 2026-12-26 · 대표가 돌아오는 12-29 이후에</small></p>
-</main></body></html>
+</main>
+<script>
+(function(){
+  var KEY="drape.phonecheck.1226", st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ st={}; }
+  var items=document.querySelectorAll("section:nth-of-type(3) ol > li");
+  items.forEach(function(li,i){
+    var n=i+1, box=document.createElement("div"); box.className="mark";
+    [["o","○"],["x","✕"]].forEach(function(p){
+      var b=document.createElement("button"); b.type="button"; b.className=p[0]; b.textContent=p[1];
+      b.setAttribute("aria-label", n+"번 "+(p[0]==="o"?"됨":"안 됨"));
+      b.setAttribute("aria-pressed", st[n]===p[1]?"true":"false");
+      b.addEventListener("click",function(){
+        st[n]= st[n]===p[1] ? undefined : p[1];
+        box.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", st[n]===x.textContent?"true":"false"); });
+        try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+      });
+      box.appendChild(b);
+    });
+    li.appendChild(box);
+  });
+  document.getElementById("copy").addEventListener("click",function(){
+    var parts=[]; for(var n=1;n<=items.length;n++) parts.push(n+(st[n]||"–"));
+    var text="[대표 → 지안] drape 폰 확인 "+parts.join(" ");
+    var done=function(){ document.getElementById("copied").textContent="복사했어요: "+text; };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){ document.getElementById("copied").textContent=text; }); }
+    else document.getElementById("copied").textContent=text;
+  });
+})();
+</script>
+</body></html>
