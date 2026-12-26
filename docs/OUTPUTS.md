@@ -5,6 +5,7 @@
 
 | 날짜 | 제목 | 경로 / 주소 | 한 줄 설명 |
 |---|---|---|---|
+| 2026-12-27 | 5일 보고서 (대표 부재 12-23~27) | `plans/5day-report-2026-12-27.html` · 폰: https://altair-research.github.io/drape/plans/5day-report-2026-12-27.html | v50→v54, 스크린샷 서연 반영, 대표 손일은 폰 확인 10분 하나 |
 | 2026-12-26 | 앱 v54 | https://altair-research.github.io/drape/ | 360x640 등 작은 폰에서 첫 안내 창 '시작하기'가 화면 밖이던 것 → 카드 아래에 붙임 |
 | 2026-12-26 | 폰 확인 10분 순서표 (대표용) | `docs/phone-check-2026-12-26.html` · 폰: https://altair-research.github.io/drape/docs/phone-check-2026-12-26.html | 실제 폰으로 처음~끝 7단계(권한 창·거부 안내·♥5·카톡 카드·흰 종이·카메라 멈춤). 줄마다 ○/✕ 누르고 '결과 복사' 한 번(글자 안 침). 결과로 LAUNCH-CHECK 도윤 칸 채움 |
 | 2026-12-25 | 앱 v53 | https://altair-research.github.io/drape/ | 한국어 낱말 중간 줄바꿈 막음(word-break: keep-all, "카메/라를" → "카메라를"). 320px 넘침 없음 |

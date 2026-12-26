@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Mirror 5일 보고 — 12-23~27</title>
+<style>
+body{font-family:system-ui,"Malgun Gothic",sans-serif;background:#15141a;color:#f3f2ef;margin:0;padding:18px;line-height:1.65;word-break:keep-all}
+main{max-width:680px;margin:auto}h1{font-size:1.35rem;margin:.2em 0 .2em}.sub{color:#8d8a97;font-size:.9rem;margin:0 0 14px}
+section{background:#1f1e26;border-radius:12px;padding:14px 16px;margin:12px 0}h2{font-size:1rem;margin:0 0 6px;color:#FFB88C}
+ul{padding-left:1.2em;margin:.3em 0}li{margin:.35em 0}a{color:#9cc8ff}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td{border-top:1px solid #2c2a36;padding:6px 4px;vertical-align:top}td:first-child{white-space:nowrap;color:#c9c7d1;width:4.5em}
+.you{background:#2c2230;border:1px solid #6a4a5a}
+small{color:#8d8a97}
+</style></head><body><main>
+<h1>Color Mirror 5일 보고</h1>
+<p class="sub">대표 부재 12-23~27 · 도윤(drape)</p>
+
+<section class="you"><h2>한 줄로</h2>
+앱은 v50 → <b>v54</b>로 다섯 번 다듬어 배포했고(전부 자동 테스트 통과), 스토어 스크린샷은 서연 의견대로 고쳐 올릴 준비가 끝났어요. 대표님 손이 필요한 건 <b>폰 확인 10분</b> 하나예요.</section>
+
+<section><h2>어떻게 돌아가나</h2>
+Play 앱은 사이트(<a href="https://altair-research.github.io/drape/">altair-research.github.io/drape</a>)를 그대로 띄워요. 그래서 사이트만 고쳐 배포하면 앱에도 바로 반영되고, 앱을 다시 올릴 필요가 없어요. 고칠 때마다 크롬·사파리 엔진 테스트, 접근성 검사, 출시 점검을 다 통과한 뒤에만 배포했어요.</section>
+
+<section><h2>지금 상태 — 5일 동안 한 것</h2>
+<table>
+<tr><td>12-23</td><td>운영 v50 재점검 — 전부 통과</td></tr>
+<tr><td>12-24</td><td>스토어 스크린샷 한/영 다시 찍음. 결과 화면(2번) 글씨가 썸네일에서 안 읽혀 1.5배로 다시 찍음</td></tr>
+<tr><td>12-25</td><td><b>v51</b> Play 앱에서 카메라를 거부하면 '주소창 자물쇠'(앱엔 주소창이 없음) 대신 '아이콘 길게 → 앱 정보 → 권한' 안내<br>
+<b>v52</b> 서연 의견: 스크린샷 같은 코랄 세 장 → 피치·로즈 핑크로, 캡션 줄바꿈 셋, 그림 얼굴 눈 뜨게, 영어 만든 사람 한 줄<br>
+<b>v53</b> 한국어가 낱말 중간에서 끊기던 것(“카메/라를”) 막음</td></tr>
+<tr><td>12-26</td><td><b>v54</b> 가장 흔한 작은 폰(360×640)에서 첫 안내 창 '시작하기'가 화면 밖이던 것 → 늘 보이게<br>
+대표용 폰 확인 순서표(누르기만 하면 됨), 테스터 체크리스트 문구를 지금 화면에 맞춤</td></tr>
+<tr><td>12-27</td><td>머리말 정리, 이 보고서</td></tr>
+</table>
+<p><small>지금 검증: 크롬 엔진 47/47 · 사파리 엔진 40/40(카메라 테스트 4개는 윈도 사파리 엔진에 카메라가 없어 건너뜀) · 접근성 심각 0 · 출시 점검 41통과</small></p></section>
+
+<section class="you"><h2>남은 길</h2>
+<ul>
+<li><b>대표님, 폰 확인 10분</b> — 폰에서 <a href="https://altair-research.github.io/drape/docs/phone-check-2026-12-26.html">폰 확인 순서표</a>를 열고 7단계마다 ○/✕를 누른 뒤 '결과 복사' → 지안 방에 붙이기(캡처 두 장 함께). 이걸로 출시 관문 도윤 칸이 채워져요.</li>
+<li>테스터 12명 — battery 품앗이 뒤에. 12명이 찬 날부터 약 23일이면 출시(14일 테스트 + 신청·승인 + 심사).</li>
+<li>GitHub 저장소 설명 한 줄(1분), 출시 날 콘솔에 새 스크린샷·문구 올리기(20분).</li>
+</ul></section>
+
+<section><h2>정해진 것</h2>
+<ul>
+<li>결과 화면 큰 줄에 "봄 웜 쪽에 모였어요"는 넣지 않음 — 판정처럼 읽히지 않게(지안 12-25, 11-16 결정이 선례).</li>
+<li>얼굴 사진은 스크린샷에 쓰지 않음 — 그림 얼굴을 다듬는 쪽으로(서연이 "진짜 얼굴이 없어 믿기 어렵다"고 했지만 원칙 유지).</li>
+<li>영어 만든 사람 한 줄 "Take your time and enjoy it." — 한국어는 대표님 문장 그대로. 바꾸려면 한마디.</li>
+</ul></section>
+
+<p><small>원본: <code>C:\dev\drape\plans\5day-report-2026-12-27.html</code> · 계획 <code>plans/5day-2026-12-23.md</code> · 도윤</small></p>
+</main></body></html>
