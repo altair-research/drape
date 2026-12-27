@@ -32,6 +32,7 @@ test('coming back after allowing the camera turns it on without "Try again"', as
     const ctx = c.getContext('2d'); ctx.fillStyle = '#c99'; ctx.fillRect(0, 0, 640, 480);
     const stream = c.captureStream(5);
     Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, value: () => Promise.resolve(stream) });
+    Object.defineProperty(navigator, 'permissions', { configurable: true, value: { query: () => Promise.resolve({ state: 'granted' }) } });
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(page.locator('#stage')).not.toHaveClass(/blocked/);
@@ -40,8 +41,27 @@ test('coming back after allowing the camera turns it on without "Try again"', as
 test('coming back while still denied keeps the same message', async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('drape.twa', '1'));
   await prepare(page, 'ko');
-  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'permissions', { configurable: true, value: { query: () => Promise.resolve({ state: 'denied' }) } });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
   await page.waitForTimeout(800);
   await expect(page.locator('#stage')).toHaveClass(/blocked/);
   await expect(page.locator('#fbMsg')).toContainText('앱 정보');
+});
+
+// v56: in a browser, coming back to the tab must not pop the permission prompt again unless it is already granted.
+test('browser: coming back while permission is not granted does not ask again', async ({ page }) => {
+  await prepare(page, 'ko');
+  const calls = await page.evaluate(async () => {
+    let n = 0;
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true,
+      value: () => { n++; return Promise.reject(new DOMException('x', 'NotAllowedError')); } });
+    Object.defineProperty(navigator, 'permissions', { configurable: true, value: { query: () => Promise.resolve({ state: 'prompt' }) } });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await new Promise(r => setTimeout(r, 800));
+    return n;
+  });
+  expect(calls).toBe(0);
+  await expect(page.locator('#fbMsg')).toContainText('자물쇠');
 });

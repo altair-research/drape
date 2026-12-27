@@ -5,6 +5,7 @@
 
 | 날짜 | 제목 | 경로 / 주소 | 한 줄 설명 |
 |---|---|---|---|
+| 2026-12-27 | 앱 v56 | https://altair-research.github.io/drape/ | v55 다시 켜기를 권한이 '허용'일 때만 — iPhone Safari 등에서 거부한 사람에게 탭에 돌아올 때마다 권한 창이 다시 뜨던 것 막음 |
 | 2026-12-27 | 앱 v55 | https://altair-research.github.io/drape/ | 카메라 거부 뒤 설정에서 허용하고 돌아오면 '다시 시도' 없이 저절로 켬(아직 거부면 같은 안내) |
 | 2026-12-27 | 5일 보고서 (대표 부재 12-23~27) | `plans/5day-report-2026-12-27.html` · 폰: https://altair-research.github.io/drape/plans/5day-report-2026-12-27.html | v50→v54, 스크린샷 서연 반영, 대표 손일은 폰 확인 10분 하나 |
 | 2026-12-26 | 앱 v54 | https://altair-research.github.io/drape/ | 360x640 등 작은 폰에서 첫 안내 창 '시작하기'가 화면 밖이던 것 → 카드 아래에 붙임 |
